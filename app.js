@@ -135,26 +135,20 @@ class makeDates {
 * @param {date} datechanged
 */
 function dateFill(datechanged) {
-
-	if ( dateValid(datechanged) ) {
-		
-		/** @type {Object} */
-		const {dateStart, dateDayremain, dateEnd} = new makeDates(datechanged);
-		
-		// Date Start		
-		domDaystart.textContent = dateStart.toLocaleString();
-		domDaystart.setAttribute('datetime', `${dateUtc(dateStart)}`);
-
-		// Days Remain
-		domDayremain.textContent = `${ dayPlural(dateDayremain.days) }`;
-		domDayremain.setAttribute('datetime', dateDayremain);
-		
-		// Date End
-		domDayend.textContent = dateEnd.toLocaleString();
-		domDayend.setAttribute('datetime', `${dateUtc(dateEnd)}`);
+	/** @type {Object} */
+	const {dateStart, dateDayremain, dateEnd} = new makeDates(datechanged);
 	
-	}
-		
+	// Date Start		
+	domDaystart.textContent = dateStart.toLocaleString();
+	domDaystart.setAttribute('datetime', `${dateUtc(dateStart)}`);
+
+	// Days Remain
+	domDayremain.textContent = `${ dayPlural(dateDayremain.days) }`;
+	domDayremain.setAttribute('datetime', dateDayremain);
+	
+	// Date End
+	domDayend.textContent = dateEnd.toLocaleString();
+	domDayend.setAttribute('datetime', `${dateUtc(dateEnd)}`);
 }
 
 
